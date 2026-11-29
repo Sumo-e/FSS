@@ -799,21 +799,24 @@ ggsave('balance_figs/dropped2.pdf', device=grDevices::cairo_pdf, width=8, height
 # Count dropped members by state
 state_counts <- data_all |>
   group_by(state) |>
-  summarize(n_dropped = sum(kept == 0)) |>
+  summarize(n_total = n(),
+            n_dropped = sum(kept == 0),
+            share_dropped = n_dropped/n_total) |>
   # Match each abbreviation to its own state name (group_by sorts by
   # abbreviation, state.abb is sorted by name, so assigning by position is wrong)
   mutate(region = tolower(state.name[match(state, state.abb)]))
+
 # Join counts to state boundaries
 state_counts <- map_data("state") |>
   left_join(state_counts, by = "region")
 
 ggplot(state_counts, aes(long, lat, group = group)) +
   geom_polygon(
-    aes(fill = n_dropped),
+    aes(fill = share_dropped),
     color = "white",
     linewidth = 0.25
   ) +
-  labs(title = "Dropped House members by state", fill = "Dropped members") +
+  scale_fill_continuous(labels = scales::label_percent()) +
   theme_void() +
   theme(legend.position = "bottom")
 ggsave('balance_figs/map.pdf', device=grDevices::cairo_pdf, width=8, height=4.5)

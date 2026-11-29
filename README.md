@@ -6,7 +6,7 @@ FSS group project
 ## Overview
 The `analysis` dataset generated from `data.R` is the R data frame data: 351 rows, one per House member who was an incumbent in the 117th Congress, ran in the 2022 elections and voted in both observation windows. Every regression runs on it.
 
-In order for `data.R` to run correctly, the various BILLSTATUS files must be in the same working directory as `data.R`. Figures and data from the appendix were created from the `appendix.R` code.
+In order for `data.R` to run correctly, the various BILLSTATUS files must be in the same working directory as `data.R`. Figures and data in the appendix were created from the `appendix.R` code.
 
 Observation windows: 3 January-11 August 2021 and the same dates in 2023. "pp" = percentage points.
 
